@@ -55,6 +55,9 @@ importers:
       '@babel/core':
         specifier: ^7.15.5
         version: 7.26.8
+      '@types/node':
+        specifier: 16.11.47
+        version: 16.11.47
       '@types/react':
         specifier: 17.0.26
         version: 17.0.26
