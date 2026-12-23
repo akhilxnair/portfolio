@@ -1,9 +1,8 @@
 // Import Modules
 import { memo } from 'react';
 import { IoMdOpen } from 'react-icons/io';
-import { GiCoffeePot } from 'react-icons/gi';
 import { SiJavascript, SiTypescript, SiJest, SiReact, SiNextdotjs, SiNodedotjs } from 'react-icons/si';
-import { Heading, Text, List, ListItem, ListIcon, Icon, SimpleGrid, Box, Tooltip, Stack, useColorModeValue, } from '@chakra-ui/react';
+import { Heading, Text, List, ListItem, ListIcon, Icon, SimpleGrid, Box, Stack, useColorModeValue, } from '@chakra-ui/react';
 
 // Import Utils
 import { professionalYears } from 'utils/HelperFunction';
@@ -19,31 +18,17 @@ const Detail = ({ onOpen }: ISkillSetModal) => {
         Who am I
       </Heading>
       <Text variant="description">
-        I am a software developer who graduated in 2018 with a Bachelors in Information Technology.
-        I`ve been coding professionally for {professionalYears()} years, right now
-        I am working as a
-        <Tooltip label="React 💙" aria-label="Tech Debt?" hasArrow>
-          <Text as="span" variant="emphasis">
-            <b>{' '}Senior Frontend Engineer{' '}</b>
-          </Text>
-        </Tooltip>
-        that focuses on
-        {' '}
-        <Tooltip label="Ha!. Or more accurately negotiation with UI Team" aria-label="Tech Debt?" hasArrow>
-          <Text as="span" variant="emphasis">
-            <b>UI development</b>
-          </Text>
-        </Tooltip>
-        <b> {', '}Deployment </b>,
-        and a bit of <b>Backend</b> for personal projects.
-        <br /> <br />
-        Here are few main techs that are cup of my{' '}
-        <Tooltip label="I drink tea too but as a night owl I'll say coffee" aria-label="I hate Tea!" hasArrow        >
-          <Text as="span" variant="emphasis" textDecorationLine="line-through">
-            tea
-          </Text>
-        </Tooltip>
-        {' '} coffee <Icon as={GiCoffeePot} color={emphasis} />.
+        Software engineer with over {professionalYears()} years of experience building consumer products
+        across fintech, applied AI and mobile platforms.
+        My strengths are frontend architecture, cross-platform product development, scalable UI systems and technical leadership.
+        <br /><br />
+        I have built real-time multimodal AI experiences combining voice, visual context and conversational interactions.
+        <br /><br />
+        <b>Technical expertise:</b> React, React Native, TypeScript, Vue.js, Nuxt, Next.js, WebRTC, WebSockets,
+        LLM APIs, multimodal AI, tool calling, structured outputs, AI evals, MCP, REST/OpenAPI, GraphQL and Docker.
+        <br /><br />
+        <b>Current technical focus:</b> AI agents, RAG, embeddings, vector databases, LLM observability,
+        Python, Go, PostgreSQL, Redis, AWS, Kubernetes and distributed systems.
       </Text>
 
       <SimpleGrid columns={2} spacing={4}>

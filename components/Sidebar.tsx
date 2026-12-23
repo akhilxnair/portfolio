@@ -31,7 +31,7 @@ const Sidebar = () => {
       <Container padding={0} margin={0} height={{ xl: '100vh' }} display={{ xl: 'flex' }} alignItems={{ xl: 'center' }}      >
         <MotionStack variants={Stagger} spacing={6} w="100">
           <MotionText variants={FadeInUp} delay={1} variant="accent" fontWeight="light"          >
-            Here&apos;s an Interesting Portfolio
+            Software Engineering · AI Products · FinTech
           </MotionText>
           <MotionHeading as="h1" size="2xl" paddingRight={{ lg: '20' }} textTransform="uppercase" variants={FadeInUp}          >
             Developer
@@ -49,20 +49,18 @@ const Sidebar = () => {
             Akhil Nair
           </MotionHeading>
           <MotionText colorScheme="gray" fontSize="smaller" className={styles.marginTopForce} variants={FadeInUp}>
-            Or you could call me AxN. That works too . . .
+            Tokyo, Japan
           </MotionText>
 
           <MotionHeading as="h3" size="md" variant="emphasis" className={styles.marginTopSmall} variants={FadeInUp}          >
-            Senior Frontend Engineer
+            Senior Frontend Engineer @ PayPay Card
           </MotionHeading>
 
           <MotionText variant="description" fontSize="small" paddingRight={{ lg: '12' }} variants={FadeInUp} maxWidth={{ base: '100%', lg: '80%' }}>
-            Hey! How nice of you to look at my personal site,{' '}
-            <Text variant="emphasis" as="span">
-              Thank you!
-            </Text>
-            <br />I am software engineer that specializes in creating beautiful Frontend
-            user experience using React, a bit of backend using Node JS and recently found myself dabbing and studying UX too.
+            I build consumer products across fintech, applied AI and mobile platforms.
+            My focus is frontend architecture, cross-platform systems and reliable user experiences.
+            <br /><br />
+            Open to senior and staff engineering opportunities.
           </MotionText>
           <MotionButton
             size="lg"

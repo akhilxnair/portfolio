@@ -13,29 +13,51 @@ const ExperienceTab = () => {
 
   const ExperiencesList = [
     {
+      name: 'PayPay Card',
+      url: 'https://www.paypay-card.co.jp/',
+      position: 'Senior Frontend Engineer',
+      duration: 'Current · Tokyo, Japan',
+      subDetail: 'Digital payments',
+      roles: [
+        <>Building and modernizing frontend experiences in digital payments, with a focus on engineering quality, architecture and AI-assisted development.</>,
+        <>Vue.js, Nuxt, TypeScript, automated testing and scalable frontend systems.</>,
+      ],
+    },
+    {
+      name: 'Moxie Robots',
+      position: 'Founding Frontend Engineer',
+      duration: 'Aug 2025 - Jan 2026',
+      subDetail: 'AI robotics',
+      roles: [
+        <>Owned frontend engineering across web, iOS and Android.</>,
+        <>Built real-time multimodal AI experiences combining voice streaming, camera-based context, AI-generated responses and interactive animation.</>,
+        <>React Native, Next.js, TypeScript, WebRTC, WebSockets, ElevenLabs and Rive.</>,
+      ],
+    },
+    {
       name: 'FamPay',
       url: 'https://fampay.in/',
       position: 'Senior Frontend Engineer',
-      duration: 'Oct 2020 - Present',
-      subDetail: 'FinTech for Teenagers',
+      duration: 'Oct 2020 - Jul 2025',
+      subDetail: 'Consumer fintech (YC S19)',
       logo: `/images/fampay_${colorMode}.png`,
       roles: [
         <>
-          Creating Web views and PAW&apos;s for
+          Built WebViews and PWAs for
           <Link aria-label="FamPay" href="https://play.google.com/store/apps/details?id=com.fampay.in&hl=en_IN&gl=US" target="_blank" rel="noreferrer">
             {' '}FamPay App{' '}
           </Link>
           serving 2 Million+ users using modern frontend technologies.
         </>,
         <>
-          Create and maintain
+          Built and maintained
           <Link variant="primaryLink" href="https://i.imgur.com/0wjhJUa.mp4" target="_blank" rel="noreferrer"        >
             {' '}Explore{' '}
           </Link>
           section which drives the Gamification of the entire application through multiple types of rewards such as Raffles, Spinners, etc.
         </>,
         <>
-          Build and Maintain
+          Built and maintained
           <Link variant="primaryLink" href="https://gift.fam.cards/" target="_blank" rel="noreferrer"        >
             {' '}Gift a FamCard{' '}
           </Link>
@@ -46,12 +68,10 @@ const ExperienceTab = () => {
           , Landing Page and multiple other web projects using React JS and related technologies.
         </>,
         <>
-          Work with backend team to build and maintain deployment pipelines for all out projects using Docker and GitLab CI/CD.
+          Worked with the backend team to build and maintain deployment pipelines using Docker and GitLab CI/CD.
         </>,
         <>
-          Hired in Oct 2020, so as the first fulltime Frontend Developer,
-          my responsibilities also include helping in hiring new developers by listing requirements,
-          reviewing coding assignment, conduction Interviews, onboarding and mentoring new developers.
+          Joined as the first full-time frontend developer; contributed to interviewing, onboarding, code reviews and mentoring.
         </>,
       ],
     },
@@ -93,13 +113,14 @@ const ExperienceTab = () => {
 
   return (
     <Tabs id="experienceTabs" orientation={tabOrientation} isLazy>
-      <TabList width="30%" borderColor="transparent">
+      <TabList width={{ base: "100%", md: "30%" }} overflowX={{ base: "auto", md: "visible" }} borderColor="transparent">
         {ExperiencesList.map((company) => (
           <Tab
             h="120px"
             boxShadow="none"
             fontSize="smaller"
             minWidth={tabMinWidth}
+            flexShrink={0}
             borderColor={borderColor}
             key={`Tab-${company.name}`}
             borderLeftWidth={tabOrientation === 'vertical' ? '4px' : '0'}
@@ -112,7 +133,11 @@ const ExperienceTab = () => {
               borderBottomWidth: tabOrientation === 'horizontal' ? '4px' : '0',
             }}
           >
-            <Image src={company.logo} alt={company.name} maxWidth="88px" fallback={<Skeleton height="100%" width="100%" />} />
+            {company.logo ? (
+              <Image src={company.logo} alt={company.name} maxWidth="88px" fallback={<Skeleton height="100%" width="100%" />} />
+            ) : (
+              <Text fontWeight="bold" fontSize="md" whiteSpace="nowrap">{company.name}</Text>
+            )}
           </Tab>
         ))}
       </TabList>
@@ -125,9 +150,13 @@ const ExperienceTab = () => {
                   {company.position}
                 </Text>
                 <Text as="span">
-                  <Link href={company.url} aria-label={company.name} rel="noreferrer" target="_blank" fontSize="lg" fontWeight="bold">
-                    {company.name}
-                  </Link>
+                  {company.url ? (
+                    <Link href={company.url} aria-label={company.name} rel="noreferrer" target="_blank" fontSize="lg" fontWeight="bold">
+                      {company.name}
+                    </Link>
+                  ) : (
+                    <Text as="span" fontSize="lg" fontWeight="bold">{company.name}</Text>
+                  )}
                   <Text as="span" textTransform="none" fontSize="small" variant="description">
                     {' '}{company.subDetail}
                   </Text>
