@@ -12,29 +12,18 @@ Site is Currently deployed at <b>Vercel</b>'s Free tier .
 
 This is just a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-Please use atleast Node v12, but the recommended version is Node v14 LTS. There's a `.nvmrc`, you can run `nvm use` if you have nvm installed.
+Use Node.js 22 (the Vercel runtime). If you use nvm, run `nvm use`.
 
 ## Getting Started
 
-This project heavily favors <b>yarn</b> over npm.
-
-So to set things up you need to run
+Use pnpm 9 to install the locked dependencies and start development:
 
 ```bash
-yarn install
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-or just
-
-```bash
-yarn
-```
-
-Then to run the development server:
-
-```bash
-yarn dev
-```
+Run `pnpm build` for a production build. The legacy OpenSSL provider is enabled only for the build command because Next.js 11 uses webpack hashing that is incompatible with OpenSSL 3; it is not enabled in the production server.
 
 and it should open at
 
