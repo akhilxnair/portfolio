@@ -1,6 +1,16 @@
-# Akhil Nair · My Tokyo
+# My Tokyo · Akhil Nair
 
-Next.js Pages Router, React, TypeScript and a progressively loaded React Three Fiber scene. Home, Journey, Work, Lab, Life, Contact and a printable résumé are pre-rendered. The legacy /api/daily endpoint remains available. Content lives in components/profile.ts and components/Portfolio.tsx.
+Explore my work through a miniature Tokyo built with Blender, React Three Fiber and Next.js. Each district opens a section of the portfolio. The city loads independently, so visitors can read my experience and open my résumé even if WebGL is unavailable.
+
+[Explore Tokyo](https://www.akhilnair.in/) · [Rotate the work exhibits](https://www.akhilnair.in/work) · [Read the engineering case study](https://github.com/akhilxnair/akhilxnair/blob/master/notes/tokyo-renderer.md)
+
+[![Tokyo Tower, a passing train and Mount Fuji in the portfolio’s night scene](docs/screens/home.webp)](https://www.akhilnair.in/)
+
+## Engineering decisions
+
+- **Share one renderer.** The [scene component](components/Scene.tsx) draws the city and the selected employer model with separate cameras. It copies the exhibit view only when the model or its rotation changes.
+- **Split assets by how visitors navigate.** The [Blender pipeline](docs/ASSETS.md) packages the city as one model so moving between districts only changes the camera. Employer models load separately.
+- **Test what happens when rendering fails.** The [Playwright suite](tests/site.spec.ts) checks navigation during slow downloads, WebGL context loss, reduced motion and browsing without JavaScript.
 
 ## Local development
 
@@ -24,8 +34,14 @@ pnpm test
 
 For screenshots run `pnpm start -H 127.0.0.1 -p 3048` then `node scripts/check.mjs` in another terminal. Run `node scripts/exhibits.mjs` to capture the four interactive exhibits. This writes local screenshots in docs/screens and prints a short Chrome performance sample.
 
-## Scene
+## Controls
 
-The persistent shell in pages/_app.tsx keeps one WebGL renderer across portfolio routes. A second render pass copies each selected exhibit into its display on rotation or model change. The city loads automatically on capable desktop browsers. Mobile and data-saving connections start with the poster. Drag horizontally to orbit or use the Orbit button. Open Work and choose a company. Drag its model or focus it and use the left and right arrows. Press Home to reset the model. On mobile, use Explore 3D in the city first. The four models are shown directly with no toolbar. The previous projects are archived in docs/projects.md. Pause stops continuous rendering. Auto uses 06:00–18:00 in Asia/Tokyo for daylight.
+Drag the city horizontally or use the Orbit button. In Work, select a company and drag its model, or focus it and use the arrow keys. Press Home to reset the view. On mobile, select Explore 3D in the city first.
 
-See [asset generation and credits](docs/ASSETS.md) and [verification](docs/VERIFY.md). The résumé links open public/resume.pdf. Replace that file to update the PDF without changing its URL. The Documents folder is not synchronized. Verify that the PDF and employer artwork are cleared for public use before deploying.
+Pause stops continuous rendering. Auto switches to daylight from 06:00 to 18:00 in Tokyo.
+
+## Maintenance
+
+Edit [profile data](components/profile.ts) and [page content](components/Portfolio.tsx). Replace `public/resume.pdf` to update the PDF at the same URL. The Documents folder is not synchronized. Check clearance for the PDF and employer artwork before deploying.
+
+[Verification notes](docs/VERIFY.md) · [Archived projects](docs/projects.md)
