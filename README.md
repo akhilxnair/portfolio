@@ -1,41 +1,31 @@
-# [Akhil Nair's Personal Site](https://www.akhilnair.site/)
+# Akhil Nair · My Tokyo
 
-Hey there! Akhil here. This is a v2 of my portfolio site, a complete rewrite from v1 which is shamefully a template I edited a bit back on 2018. I wanted to try out what I can do on my own in regards to UI and UX design so I reckon why not start with my porfolio.
+Next.js Pages Router, React, TypeScript and a progressively loaded React Three Fiber scene. Home, Journey, Work, Lab, Life, Contact and a printable résumé are pre-rendered. The legacy /api/daily endpoint remains available. Content lives in components/profile.ts and components/Portfolio.tsx.
 
-This is written in Typescript using [Next.js](https://nextjs.org/), as a SSG tool. It utilizes [ChakraUI](https://chakra-ui.com/) as well as [Framer Motion](https://www.framer.com/motion/) for animations.
+## Local development
 
-This contains bits of my details. In future I am planning to get this to cater my own blog too but for now will use dev.to links.
+Use Node 22 (tested with 22.24.0) and pnpm 12.30.1 as pinned in package.json. No environment variables, remote content or database are required.
 
-Site is Currently deployed at <b>Vercel</b>'s Free tier .
-
-## Local Development
-
-This is just a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-Use Node.js 22 (the Vercel runtime). If you use nvm, run `nvm use`.
-
-## Getting Started
-
-Use pnpm 9 to install the locked dependencies and start development:
-
-```bash
+```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Run `pnpm build` for a production build. The legacy OpenSSL provider is enabled only for the build command because Next.js 11 uses webpack hashing that is incompatible with OpenSSL 3; it is not enabled in the production server.
+For release checks run the following commands. Chrome must be installed for the Chrome project. Playwright starts a loopback server if needed.
 
-and it should open at
+```sh
+pnpm lint
+pnpm typecheck
+pnpm audit
+pnpm build
+pnpm exec playwright install firefox webkit
+pnpm test
+```
 
-> http://localhost:3000/
+For screenshots run `pnpm start -H 127.0.0.1 -p 3048` then `node scripts/check.mjs` in another terminal. Run `node scripts/exhibits.mjs` to capture the four interactive exhibits. This writes local screenshots in docs/screens and prints a short Chrome performance sample.
 
-## Deployment
+## Scene
 
-Nothing special, its setup at Vercel end (irrc: no `Vercel.toml`), just merge a feat branch to master branch and you're good.
+The persistent shell in pages/_app.tsx keeps one WebGL renderer across portfolio routes. A second render pass copies each selected exhibit into its display on rotation or model change. The city loads automatically on capable desktop browsers. Mobile and data-saving connections start with the poster. Drag horizontally to orbit or use the Orbit button. Open Work and choose a company. Drag its model or focus it and use the left and right arrows. Press Home to reset the model. On mobile, use Explore 3D in the city first. The four models are shown directly with no toolbar. The previous projects are archived in docs/projects.md. Pause stops continuous rendering. Auto uses 06:00–18:00 in Asia/Tokyo for daylight.
 
-## Credits
-
-And of course
-Made with Love and :coffee:
-
-AxN
+See [asset generation and credits](docs/ASSETS.md) and [verification](docs/VERIFY.md). The résumé links open public/resume.pdf. Replace that file to update the PDF without changing its URL. The Documents folder is not synchronized. Verify that the PDF and employer artwork are cleared for public use before deploying.

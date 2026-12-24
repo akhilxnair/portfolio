@@ -30,3 +30,10 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+.tools/
+*.tsbuildinfo
+assets-source/*
+!assets-source/*.blend
+test-results/
+*.blend1

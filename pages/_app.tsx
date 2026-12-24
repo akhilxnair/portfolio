@@ -1,28 +1,26 @@
-// Import Modules
-import Head from 'next/head';
-import type { AppProps } from 'next/app';
-import { AnimatePresence } from 'framer-motion';
-import { ChakraProvider, useColorMode } from '@chakra-ui/react';
-
-// Import Config
-import theme from 'config/ThemeConfig';
-
-// Import Styles
-import 'styles/Global.css';
-
-const Portfolio = ({ Component, pageProps }: AppProps) => {
-  const { colorMode } = useColorMode();
+import type { AppProps } from "next/app";
+import localFont from "next/font/local";
+import "../styles/tokyo.css";
+import Portfolio from "../components/Portfolio";
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+});
+const space = localFont({
+  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
+});
+export default function App({ Component, pageProps }: AppProps) {
   return (
-    <AnimatePresence exitBeforeEnter>
-      <Head>
-        <link rel="icon" href={`/images/logo_${colorMode || 'dark'}.png`} />
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
-      <ChakraProvider theme={theme}>
+    <div
+      className={inter.className}
+      style={{ "--display": space.style.fontFamily } as React.CSSProperties}
+    >
+      {pageProps.page ? (
+        <Portfolio page={pageProps.page} />
+      ) : (
         <Component {...pageProps} />
-      </ChakraProvider>
-    </AnimatePresence>
+      )}
+    </div>
   );
-};
-export default Portfolio;
+}

@@ -1,5 +1,4 @@
-export default (req: any, res: any) => {
-  res.statusCode = 200;
-  res.setHeader("Content-Type", "application/json");
-  res.end(JSON.stringify({ message: "Hello from the Daily route" }));
-};
+import type { NextApiRequest, NextApiResponse } from "next";
+export default function daily(req: NextApiRequest, res: NextApiResponse) {
+  res.status(200).json({ message: "Hello from the Daily route" });
+}

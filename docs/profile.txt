@@ -1,0 +1,38 @@
+﻿{
+  browser: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36',
+  renderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  samples: [
+    {
+      mode: 'startup',
+      width: 1152,
+      frames: 902,
+      fps: 301,
+      median: 3.300000011920929,
+      p95: 3.5999999940395355
+    },
+    {
+      mode: 'steady',
+      width: 1152,
+      frames: 901,
+      fps: 300,
+      median: 3.300000011920929,
+      p95: 3.5999999940395355
+    },
+    {
+      mode: 'steady',
+      width: 1152,
+      frames: 901,
+      fps: 300,
+      median: 3.300000011920929,
+      p95: 3.5
+    },
+    {
+      mode: 'paused',
+      width: 1152,
+      frames: 900,
+      fps: 300,
+      median: 3.300000011920929,
+      p95: 3.4000000059604645
+    }
+  ]
+}
